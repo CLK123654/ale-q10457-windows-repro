@@ -1,0 +1,11 @@
+image:
+  repository: invalid.local/profile-service
+  pullPolicy: IfNotPresent
+service:
+  port: 8080
+rollout:
+  tracks: []
+configShards: []
+probes: {}
+autoscaling:
+  enabled: false

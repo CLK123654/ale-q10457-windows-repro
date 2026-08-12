@@ -1,0 +1,19 @@
+{{- $root := . -}}
+{{- range .Values.rollout.tracks }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "profile.fullname" $root }}-{{ .name }}
+  labels:
+    app.kubernetes.io/name: {{ include "profile.fullname" $root }}
+    app.kubernetes.io/track: {{ .name }}
+spec:
+  selector:
+    app.kubernetes.io/name: {{ include "profile.fullname" $root }}
+    app.kubernetes.io/track: {{ .name }}
+  ports:
+    - name: http
+      port: {{ $root.Values.service.port }}
+      targetPort: http
+{{- end }}

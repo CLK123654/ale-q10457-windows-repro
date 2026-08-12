@@ -1,0 +1,6 @@
+apiVersion: v2
+name: profile-service
+description: 画像服务规则灰度发布Chart
+type: application
+version: 1.0.0
+appVersion: 2026.08.14

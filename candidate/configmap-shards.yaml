@@ -1,0 +1,12 @@
+{{- range .Values.configShards }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .name }}
+  annotations:
+    profile.example.invalid/entries: {{ .entries | quote }}
+    profile.example.invalid/source-bytes: {{ .sourceBytes | quote }}
+data:
+  rules.json: {{ .items | toJson | quote }}
+{{- end }}

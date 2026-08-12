@@ -1,0 +1,5 @@
+操作系统： Windows11、macOS或主流64位Linux。
+
+主软件使用Helm3，需支持Chart API v2、values.schema.json、Go template、helm lint --strict和helm template。Node.js采用支持ES模块与import.meta.dirname的LTS版本，npm负责启动入口；代码读取JSON和CSV、计算规则分片、调用Helm并整理发布报告，不依赖第三方Node.js包。
+
+安装软件时可访问官方发行源，处理任务时只读取本地输入，不连接Kubernetes集群、镜像仓库或画像平台。适合当前输入规模的普通CPU与内存即可，GPU不参与。可写磁盘需容纳输入数据、Chart副本、渲染清单和报告。入口使用有限超时覆盖当前批次，避免软件异常时无限等待。

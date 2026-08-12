@@ -1,0 +1,71 @@
+{{- $root := . -}}
+{{- range .Values.rollout.tracks }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "profile.fullname" $root }}-{{ .name }}
+  labels:
+    app.kubernetes.io/name: {{ include "profile.fullname" $root }}
+    app.kubernetes.io/track: {{ .name }}
+spec:
+  replicas: {{ .replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "profile.fullname" $root }}
+      app.kubernetes.io/track: {{ .name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "profile.fullname" $root }}
+        app.kubernetes.io/track: {{ .name }}
+    spec:
+      containers:
+        - name: profile-service
+          image: {{ printf "%s:%s" $root.Values.image.repository .imageTag | quote }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $root.Values.service.port }}
+          env:
+            - name: RELEASE_TRACK
+              value: {{ .name | quote }}
+            - name: TRAFFIC_WEIGHT
+              value: {{ .trafficWeight | quote }}
+          readinessProbe:
+            httpGet:
+              path: {{ $root.Values.probes.readiness.path }}
+              port: http
+            initialDelaySeconds: {{ $root.Values.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ $root.Values.probes.readiness.periodSeconds }}
+            failureThreshold: {{ $root.Values.probes.readiness.failureThreshold }}
+            timeoutSeconds: {{ $root.Values.probes.readiness.timeoutSeconds }}
+          livenessProbe:
+            httpGet:
+              path: {{ $root.Values.probes.liveness.path }}
+              port: http
+            initialDelaySeconds: {{ $root.Values.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ $root.Values.probes.liveness.periodSeconds }}
+            failureThreshold: {{ $root.Values.probes.liveness.failureThreshold }}
+            timeoutSeconds: {{ $root.Values.probes.liveness.timeoutSeconds }}
+          startupProbe:
+            httpGet:
+              path: {{ $root.Values.probes.startup.path }}
+              port: http
+            initialDelaySeconds: {{ $root.Values.probes.startup.initialDelaySeconds }}
+            periodSeconds: {{ $root.Values.probes.startup.periodSeconds }}
+            failureThreshold: {{ $root.Values.probes.startup.failureThreshold }}
+            timeoutSeconds: {{ $root.Values.probes.startup.timeoutSeconds }}
+          volumeMounts:
+            {{- range $root.Values.configShards }}
+            - name: {{ .name }}
+              mountPath: /etc/profile-rules/{{ .name }}
+              readOnly: true
+            {{- end }}
+      volumes:
+        {{- range $root.Values.configShards }}
+        - name: {{ .name }}
+          configMap:
+            name: {{ .name }}
+        {{- end }}
+{{- end }}

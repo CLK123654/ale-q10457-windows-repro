@@ -1,0 +1,8 @@
+{
+  "formula": "initialDelaySeconds + periodSeconds * failureThreshold + timeoutSeconds",
+  "max_trigger_seconds": {
+    "readiness": 12,
+    "liveness": 30,
+    "startup": 65
+  }
+}

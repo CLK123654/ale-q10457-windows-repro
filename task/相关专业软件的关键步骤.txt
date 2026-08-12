@@ -1,0 +1,8 @@
+1.读取release_plan.json、rule_catalog.csv、probe_slo.json和profile-prod.json，核对轨道权重、活动规则顺序、双分片上限、探针参数和回滚观察条件。
+2.检查Chart.yaml、values.schema.json、Service、Ingress、HPA和audit模板，明确两个待完成模板需要提供的values字段与对象关系。
+3.在configmap-shards.yaml中遍历configShards，为每片渲染连续名称、源字节、规则键和规则目录数据。
+4.在deployment.yaml中遍历rollout.tracks，渲染各轨道的镜像、副本、选择器、流量环境变量、三类探针以及全部分片卷。
+5.执行npm run process，由入口生成分片values，并调用helm lint --strict检查Chart与values.schema.json。
+6.由入口调用helm template并解析audit对象，生成完整profile-prod.yaml和三份审查CSV。
+7.核对两个Ingress的canary注解、权重和后端Service，再检查HPA只指向stable且边界来自发布计划。
+8.读取release_decision.json，核对活动规则覆盖、探针预算、变更窗口、回滚观察条件和最终发布结论。

@@ -1,0 +1,36 @@
+{
+  "release_name": "profile-service",
+  "namespace": "growth-profile",
+  "change_window_utc": "2026-08-14T14:00:00Z/90m",
+  "processing_timeout_seconds": 60,
+  "tracks": [
+    {
+      "name": "stable",
+      "image_tag": "2026.08.07",
+      "replicas": 10,
+      "traffic_weight": 92,
+      "ingress_mode": "primary"
+    },
+    {
+      "name": "canary",
+      "image_tag": "2026.08.14",
+      "replicas": 2,
+      "traffic_weight": 8,
+      "ingress_mode": "canary"
+    }
+  ],
+  "stable_hpa": {
+    "min_replicas": 6,
+    "max_replicas": 24,
+    "target_cpu_percent": 65
+  },
+  "config_sharding": {
+    "max_entries_per_configmap": 3,
+    "max_source_bytes_per_configmap": 5200
+  },
+  "rollback_observation": {
+    "duration_minutes": 10,
+    "canary_error_rate_percent_gt": 1.2,
+    "canary_p99_ms_gt": 450
+  }
+}

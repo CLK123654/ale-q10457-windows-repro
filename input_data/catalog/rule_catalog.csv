@@ -1,0 +1,10 @@
+item_key,directory,source_bytes,enabled,owner_team
+feature-affinity,rules/feature-affinity,1650,true,ranking
+freshness-buckets,rules/freshness-buckets,1720,true,ranking
+retention-signals,rules/retention-signals,1480,true,lifecycle
+content-risk,rules/content-risk,2100,true,trust
+activity-decay,rules/activity-decay,1870,true,lifecycle
+locale-fallback,rules/locale-fallback,1300,false,international
+purchase-propensity,rules/purchase-propensity,2250,true,commerce
+session-depth,rules/session-depth,1800,true,engagement
+cold-start,rules/cold-start,980,true,ranking

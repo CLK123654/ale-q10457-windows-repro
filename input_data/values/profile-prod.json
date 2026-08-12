@@ -1,0 +1,32 @@
+{
+  "image": {
+    "repository": "registry.example.invalid/growth/profile-service",
+    "pullPolicy": "IfNotPresent"
+  },
+  "service": {
+    "port": 8080
+  },
+  "probes": {
+    "readiness": {
+      "path": "/ready",
+      "initialDelaySeconds": 4,
+      "periodSeconds": 3,
+      "failureThreshold": 2,
+      "timeoutSeconds": 1
+    },
+    "liveness": {
+      "path": "/live",
+      "initialDelaySeconds": 10,
+      "periodSeconds": 5,
+      "failureThreshold": 3,
+      "timeoutSeconds": 1
+    },
+    "startup": {
+      "path": "/startup",
+      "initialDelaySeconds": 0,
+      "periodSeconds": 10,
+      "failureThreshold": 6,
+      "timeoutSeconds": 2
+    }
+  }
+}

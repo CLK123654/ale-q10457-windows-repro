@@ -1,0 +1,97 @@
+总分100分
+
+1. 业务交付与Helm入口
+分值：12分
+标准答案：在input_data运行npm run process后正常结束；Prompt声明的路径均可读取；release_decision.json中的decision为READY_FOR_TEST_CLUSTER。 检查完成Chart、渲染清单和五份发布材料是否按Prompt交付，统一入口是否真实调用Helm。
+关键字段：output文件树；入口退出状态；helm_lint.txt；release_decision.json的decision与issues。
+容差：路径和文件名逐字比较；文本允许LF或CRLF；JSON键序与缩进不计。
+失败边界：任一核心交付缺失或不可读、模板仍含TODO、入口没有调用Helm，或审批材料与当前交付不一致。
+可观察证据：入口进程记录、output文件树、Helm版本与lint记录、发布审查JSON。
+客观硬性标准：入口返回0，全部声明交付可读，Helm被真实调用，issues为空且decision为READY_FOR_TEST_CLUSTER。
+阈值：上述硬标准全部满足时取得12分，否则本项0分；本项结果不停止后续评分。
+优先级：Gate项
+所属层级：L1任务指令遵循层
+
+2. 两轨发布矩阵与流量入口
+分值：15分
+标准答案：两个轨道各有Deployment、Service和Ingress；镜像标签、副本和权重逐项等于release_plan.json；权重合计100；两个Ingress各自指向同轨Service。 检查stable与canary的镜像、副本、流量比例、Service和Ingress后端是否由发布计划形成闭环。
+关键字段：release_plan.json的tracks；rollout_review.csv；Deployment镜像与副本；Service选择器；Ingress注解和backend。
+容差：镜像、轨道名、Service和Ingress关系精确比较；权重与副本为整数且容差0；CSV按track连接。
+失败边界：轨道缺失或重复、镜像或副本串线、权重和不为100、canary指向stable Service，或矩阵与渲染对象不一致。
+可观察证据：发布计划、灰度矩阵和渲染清单中的两组Deployment、Service与Ingress。
+客观硬性标准：轨道对象集合完整，字段逐项一致，后端闭合且权重总和为100。
+阈值：全部轨道满足时取得15分；每个错误轨道或关系扣5分，最低0分；不停止后续评分。
+优先级：Gate项
+所属层级：L6领域计算与专业规则层
+
+3. 活动规则贪心分片
+分值：14分
+标准答案：enabled为true的item_key各出现一次且保持CSV物理顺序；停用项不进入ConfigMap；仅在加入下一项会超过条目或源字节上限时开新片。 检查活动规则是否按输入物理顺序和双上限进行贪心分片。
+关键字段：rule_catalog.csv的item_key、directory、source_bytes、enabled；发布计划分片上限；configmap_shards.csv；渲染ConfigMap。
+容差：规则集合、分片编号和成员精确比较；源字节容差0；CSV允许LF或CRLF。
+失败边界：活动项遗漏或重复、停用项被挂载、顺序改变、提前开片、任一片越界，或分片报告与ConfigMap不一致。
+可观察证据：规则目录、发布计划、规则分片报告及渲染ConfigMap。
+客观硬性标准：活动规则唯一覆盖且顺序不变，每片满足双上限，报告与渲染对象逐片一致。
+阈值：全部活动规则和分片满足时取得14分；漏项、重复或越界时本项0分；不停止后续评分。
+优先级：高权重项
+所属层级：L6领域计算与专业规则层
+
+4. 工作负载挂载与对象关系
+分值：13分
+标准答案：两个Deployment的track标签、选择器和Service选择器各自一致；每个Deployment挂载全部规则分片；容器端口来自profile-prod.json；Ingress后端回到同轨Service。 检查两个Deployment是否隔离选择器并挂载同一组活动规则分片，关联Service、Ingress与容器端口。
+关键字段：Deployment的labels、selector、volumes、volumeMounts与containerPort；Service selector；Ingress backend；规则分片报告。
+容差：对象按apiVersion、kind、namespace与name组成身份键无序比较；卷和挂载按ConfigMap名称集合比较；端口容差0。
+失败边界：选择器串线、任一轨道漏挂或多挂分片、Service无匹配Deployment、Ingress后端缺失，或容器端口错误。
+可观察证据：生产渲染清单、生产值文件和规则分片报告。
+客观硬性标准：两条轨道各自形成Deployment到Service到Ingress关系，且分片挂载集合完全一致。
+阈值：两条轨道与全部挂载满足时取得13分；每条断链或挂载集合错误扣5分，最低0分；不停止后续评分。
+优先级：高权重项
+所属层级：L7产物结构或Schema或专业对象层
+
+5. 探针预算与稳定轨道HPA
+分值：12分
+标准答案：每轨三类探针参数等于profile-prod.json；最坏触发时间按probe_slo.json的公式计算并不超过对应预算；唯一HPA指向stable，边界与CPU目标来自发布计划。 检查三类探针的最坏触发时间和稳定轨道HPA是否使用公开输入。
+关键字段：生产值文件的probes；probe_slo.json；probe_budget.csv；Deployment probes；HPA的scaleTargetRef、minReplicas、maxReplicas和CPU目标。
+容差：秒、副本和CPU百分比均为整数且容差0；报告按track与probe连接；路径和探针参数精确比较。
+失败边界：漏探针、计算公式少项、参数串轨、超预算仍给出可发布结论、HPA指向canary，或HPA边界不一致。
+可观察证据：三份业务输入、探针预算报告和渲染清单中的Deployment与HPA。
+客观硬性标准：六条探针记录均可复算且在预算内，HPA仅管理stable并逐项等于发布计划。
+阈值：六条探针与HPA全部满足时取得12分；每条探针错误扣2分，HPA错误扣4分，最低0分。
+优先级：高权重项
+所属层级：L6领域计算与专业规则层
+
+6. Helm Chart约束与渲染
+分值：14分
+标准答案：schema约束rollout、configShards、service、probes和autoscaling；严格lint成功；template生成可解析对象；关键values均被模板消费。 检查values.schema.json、Go template、helm lint --strict和helm template是否承担Chart校验与渲染。
+关键字段：values.schema.json；两个完成模板；helm_lint.txt；profile-prod.yaml；release_decision.json的helm_version与review_items。
+容差：Helm补丁构建元数据可变；模板拆分、空白和注释可变；schema行为与最终对象语义必须一致。
+失败边界：schema漏核心输入、values未被模板消费、lint失败、手写清单替代Helm，或审查项目无法定位到业务材料。
+可观察证据：完成Chart、Helm命令记录、lint文本、生产渲染清单与三份报告。
+客观硬性标准：Helm实际执行且严格lint成功，模板消费关键values，渲染对象可解析，审查项目与业务材料一致。
+阈值：全部软件操作满足时取得14分；schema、lint或template每类错误扣7分，最低0分。
+优先级：高权重项
+所属层级：L2软件或工具操作层
+
+7. 跨交付一致性与业务追溯
+分值：12分
+标准答案：报告主键唯一；共享的轨道、规则、分片、探针、HPA和统计字段与渲染清单一致；每个审批摘要值都有业务明细来源。 检查灰度矩阵、规则分片、探针预算和发布结论能否回到发布计划、规则目录、探针SLO及生产值文件。
+关键字段：三份CSV的表头和业务主键；生产渲染清单；release_decision.json的summary与review_items；四份业务输入。
+容差：无业务顺序的报告行按主键无序比较；规则分片和片内成员保留业务顺序；整数容差0。
+失败边界：报告漏行或多行、主键重复、共享字段冲突、审批摘要无法从明细复算，或记录无法回到业务输入。
+可观察证据：四份输入、三份CSV、生产渲染清单和发布审查JSON的主键关联。
+客观硬性标准：报告主键唯一，记录集合完整，共享字段一致，审批摘要均可追溯。
+阈值：轨道、规则、探针和审批摘要四类关系全部满足时取得12分；每类错误扣3分，最低0分。
+优先级：普通项
+所属层级：L9跨产物一致性与可追溯层
+
+8. 变更窗口与回滚准备
+分值：8分
+标准答案：release_decision.json中的change_window_utc与rollback_observation逐项等于release_plan.json；所有发布项目通过且issues为空时decision为READY_FOR_TEST_CLUSTER，否则为HOLD。 检查发布审查材料是否保留变更窗口、回滚观察条件和进入测试集群的业务结论。
+关键字段：release_plan.json的change_window_utc与rollback_observation；release_decision.json中的同名字段、review_items、issues和decision。
+容差：时间窗口、分钟、百分比和毫秒按输入精确比较；JSON键序与缩进不计。
+失败边界：变更窗口缺失、回滚阈值被改写、审批项目未通过仍给出READY_FOR_TEST_CLUSTER，或issues与decision冲突。
+可观察证据：发布计划和发布审查JSON。
+客观硬性标准：窗口与回滚条件完整复制，审批项目、issues和decision逻辑一致。
+阈值：窗口、回滚条件和结论三类标准全部满足时取得8分；每类错误扣3分，最低0分。
+优先级：普通项
+所属层级：L9跨产物一致性与可追溯层

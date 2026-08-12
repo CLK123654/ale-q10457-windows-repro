@@ -1,0 +1,26 @@
+{{- $root := . -}}
+{{- range .Values.rollout.tracks }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "profile.fullname" $root }}-{{ .name }}
+  annotations:
+    nginx.ingress.kubernetes.io/canary: {{ eq .name "canary" | quote }}
+    {{- if eq .name "canary" }}
+    nginx.ingress.kubernetes.io/canary-weight: {{ .trafficWeight | quote }}
+    {{- end }}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: profile.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "profile.fullname" $root }}-{{ .name }}
+                port:
+                  number: {{ $root.Values.service.port }}
+{{- end }}
