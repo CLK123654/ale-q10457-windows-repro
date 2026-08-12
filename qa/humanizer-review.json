@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "humanizer-zh",
+  "result": "PASS",
+  "reviewed_scopes": [
+    "任务名称",
+    "任务概要",
+    "任务prompt",
+    "关键动作",
+    "评分表",
+    "环境依赖",
+    "软件步骤",
+    "输入材料中的自然语言",
+    "Reference中的用户可见文字",
+    "关键标准答案工作簿全部自然语言",
+    "任务规格工作簿全部自然语言"
+  ],
+  "scores": {
+    "直接性": 10,
+    "节奏": 9,
+    "信任度": 9,
+    "真实性": 10,
+    "精炼度": 9,
+    "total": 47
+  },
+  "minimum_total": 45,
+  "notes": [
+    "任务以画像规则灰度发布的真实故障和变更窗口开场，角色、输入、Helm操作和下游审批用途直接相连。",
+    "正文长短句混排，删除宣传腔、含糊归因、对话痕迹、机械连接词和作者过程说明。",
+    "环境依赖单独复核，仅保留完成业务所需的Helm能力、代码依赖、通用资源条件与有限超时。",
+    "评分标题按当前编号格式书写，判定字段保留可执行业务语义，不夹带内部工程测试。",
+    "输入与Reference用户可见文字、两份工作簿全部单元格已逐位置复核。"
+  ],
+  "reviewed_artifacts_sha256": {
+    "任务概要.txt": "03508ad89e65cd0328ebd4475464ffae693da6d97cdbcb612955b5d8c5c7ec68",
+    "任务prompt.txt": "f975be51d9501f88e99c98ef2a57c13e0ee83137ff7e76f7083ad10246206eed",
+    "关键动作.txt": "20630c9d780e64b95f30519d480c47d09c9f5944335aab073f15b47706c094ff",
+    "评分表.txt": "b4df97f617e6751c29196a7129bf25585cf7551ded1b88a2a8c001c6fcc94323",
+    "环境依赖.txt": "2ffbb8f95fbc3c797514165bfa162c2a1bcae228b82268c78b6c3db4c9b663d3",
+    "相关专业软件的关键步骤.txt": "06f64b4712e28fe3e9b95ad092cbff1750366af03ce784cde1026e75eb87d32e",
+    "任务名称.txt": "c8f7ed8a5789a0696406c852a76fa1c4a6616b0fe05ecb3b95fd99916b1edaa0",
+    "task_fields.json": "ea24852ca2c44f39b9bdd9faa4294d77c9b64d84911e56a576dd7ec5d03e5d22",
+    "输入数据包.zip": "a70ef5d6f2bb57b8aa52b18f328801ae06d06167d3d1f465b793392165403cf2",
+    "reference.zip": "bb86924c7629342a5c4f57d8f63e269063817ed7acaf7603c18e8475c3032b4d",
+    "关键标准答案.xlsx": "c1ac4efabd001947ed74be539fdb58ae6cf97fb4fb67743d150f7b20447969ef",
+    "任务规格转化.xlsx": "ba7648b930729563b1b3bb067c5ef2d8637596a34ab925a74a28293963e6b644",
+    "ALE-专家数据作业表.csv": "55db4fbd135d7dbca8357e790ff36f3b9d840cbfae21b226d32c958975fb1a2b"
+  }
+}

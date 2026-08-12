@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "result": "PASS",
+  "scope_count": 308,
+  "scopes_sha256": "9b7f7b681ffbf3ad989442291513848650a5c9eb1883f5d5afdc65bc0a1abbe5",
+  "coverage": [
+    "17字段及本地镜像",
+    "ALE作业表全部单元格",
+    "输入数据包全部成员",
+    "reference全部成员",
+    "关键标准答案全部单元格",
+    "任务规格转化全部单元格",
+    "公开仓库候选可见正文和业务材料"
+  ],
+  "checks": {
+    "mixed_boundary_space": 0,
+    "quotes": 0,
+    "authoring_process_language": 0
+  },
+  "hits": [],
+  "controlled_enum_exemption": [
+    {
+      "scope": "17字段task_fields.json:$.学科一级分类",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.学科二级分类",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.题目难度",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.涉及的专业软件",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.包含的操作类型",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.是否支持Windows",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C2",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C3",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C4",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C6",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C7",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R1C17",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C2",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C3",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C4",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C6",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C7",
+      "reason": "目标表受控选项逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C17",
+      "reason": "目标表受控选项逐字副本"
+    }
+  ],
+  "controlled_score_layer_exemption": [
+    {
+      "scope": "17字段task_fields.json:$.评分表（直接输入内容或使用txt文档）‼️:line49",
+      "reason": "评分层级受控枚举逐字副本"
+    },
+    {
+      "scope": "17字段task_fields.json:$.评分表（直接输入内容或使用txt文档）‼️:line73",
+      "reason": "评分层级受控枚举逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C13:line49",
+      "reason": "评分层级受控枚举逐字副本"
+    },
+    {
+      "scope": "19列ALE作业表:R2C13:line73",
+      "reason": "评分层级受控枚举逐字副本"
+    },
+    {
+      "scope": "公开仓库task/评分表.txt:line49",
+      "reason": "评分层级受控枚举逐字副本"
+    },
+    {
+      "scope": "公开仓库task/评分表.txt:line73",
+      "reason": "评分层级受控枚举逐字副本"
+    }
+  ],
+  "syntax_exemptions": [
+    {
+      "scope": "输入数据包.zip:input_data/catalog/rule_catalog.csv",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/observability/probe_slo.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/package.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/release/release_plan.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/Chart.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/_helpers.tpl",
+      "reason": "代码或模板合法语法；人工复核注释与用户可见提示未含制题过程"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/audit.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/configmap-shards.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/deployment.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/hpa.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/ingress.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/templates/service.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/values.schema.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/starter/chart/profile-service/values.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/tools/run-task.mjs",
+      "reason": "代码或模板合法语法；人工复核注释与用户可见提示未含制题过程"
+    },
+    {
+      "scope": "输入数据包.zip:input_data/values/profile-prod.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/Chart.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/files/rule_catalog.csv",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/generated-values.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/_helpers.tpl",
+      "reason": "代码或模板合法语法；人工复核注释与用户可见提示未含制题过程"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/audit.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/configmap-shards.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/deployment.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/hpa.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/ingress.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/templates/service.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/values.schema.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/chart/profile-service/values.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/rendered/profile-prod.yaml",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/reports/configmap_shards.csv",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/reports/helm_lint.txt",
+      "reason": "Helm原生命令输出保留合法英文与数值格式；人工复核未含工程过程"
+    },
+    {
+      "scope": "reference.zip:output/reports/probe_budget.csv",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/reports/release_decision.json",
+      "reason": "JSON业务配置和字段表达式保留合法序列化语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "reference.zip:output/reports/rollout_review.csv",
+      "reason": "机器可读业务表或配置保留合法语法；仍扫描制题过程语境"
+    },
+    {
+      "scope": "公开仓库.gitignore",
+      "reason": "二进制业务文件或无自然语言文本面"
+    },
+    {
+      "scope": "公开仓库LICENSE",
+      "reason": "二进制业务文件或无自然语言文本面"
+    },
+    {
+      "scope": "公开仓库artifacts/reference.zip",
+      "reason": "与已逐成员或逐单元格扫描的final附件SHA一致"
+    },
+    {
+      "scope": "公开仓库artifacts/任务规格转化.xlsx",
+      "reason": "与已逐成员或逐单元格扫描的final附件SHA一致"
+    },
+    {
+      "scope": "公开仓库artifacts/关键标准答案.xlsx",
+      "reason": "与已逐成员或逐单元格扫描的final附件SHA一致"
+    },
+    {
+      "scope": "公开仓库artifacts/输入数据包.zip",
+      "reason": "与已逐成员或逐单元格扫描的final附件SHA一致"
+    },
+    {
+      "scope": "公开仓库candidate/configmap-shards.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库candidate/deployment.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/catalog/rule_catalog.csv",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/observability/probe_slo.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/package.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/release/release_plan.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/Chart.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/_helpers.tpl",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/audit.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/configmap-shards.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/deployment.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/hpa.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/ingress.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/templates/service.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/values.schema.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/starter/chart/profile-service/values.yaml",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/tools/run-task.mjs",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库input_data/values/profile-prod.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    },
+    {
+      "scope": "公开仓库package.json",
+      "reason": "仓库业务数据、代码或配置保留合法语法；仍扫描工程过程语境"
+    }
+  ],
+  "manual_context_review": {
+    "result": "PASS",
+    "conclusion": "逐项复核全部候选可见位置；合法代码、命令、模板、JSON与路径语法只作语法豁免，未把工程过程写入业务材料。"
+  }
+}

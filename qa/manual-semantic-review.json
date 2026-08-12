@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_key": "id:10457",
+  "result": "PASS",
+  "review_method": "human_semantic_review",
+  "online_ai_detection_used_as_conclusion": false,
+  "business_role": "负责画像规则灰度发布的发布工程师",
+  "downstream_consumers": [
+    "变更审批人使用发布结论和灰度矩阵决定是否进入测试集群",
+    "平台值班使用探针预算和渲染清单准备观察与回滚",
+    "规则维护团队使用分片报告核对目录归属"
+  ],
+  "consumed_inputs": [
+    "release_plan.json中的轨道、流量、HPA、变更窗口和回滚条件",
+    "rule_catalog.csv中的规则顺序、源字节、启用状态和维护团队",
+    "probe_slo.json中的探针预算与计算口径",
+    "profile-prod.json中的镜像、端口与探针参数",
+    "profile-service Chart骨架"
+  ],
+  "continuous_work_chain": [
+    "关联发布计划、规则目录、探针SLO和生产值",
+    "按双上限计算活动规则分片",
+    "完成Deployment与ConfigMap模板",
+    "用Helm执行严格lint与离线template",
+    "从渲染对象整理轨道、分片和探针报告",
+    "核对HPA、变更窗口和回滚条件后形成发布结论"
+  ],
+  "main_software_necessity": "Helm负责values.schema.json约束、Go template展开、严格lint和离线渲染，手写YAML或普通文本处理不能替代Chart语义与渲染对象关系。",
+  "hard_number_sources": [
+    "轨道副本、流量权重、HPA边界、分片上限和回滚阈值来自release_plan.json",
+    "规则源字节来自rule_catalog.csv",
+    "探针触发公式与预算来自probe_slo.json和profile-prod.json"
+  ],
+  "reference_integrity": "题面只引用输入包内实际存在的发布计划、规则目录、探针SLO、生产值和Chart文件，没有模糊引用或伪引用。",
+  "closure": "Prompt声明的Chart、渲染清单和五份发布材料均在Reference、五页答案和八项评分合同中逐项对应。",
+  "reasoning_continuity": "发布输入决定values和分片，Helm模板生成轨道对象，渲染对象形成报告，报告再与变更窗口、探针预算和HPA规则共同决定发布结论。",
+  "hallucination_or_unsupported_claims": [],
+  "unreasonable_requirements": [],
+  "pseudo_citations": [],
+  "reasoning_gaps": [],
+  "candidate_answer_leakage": []
+}
